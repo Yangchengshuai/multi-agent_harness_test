@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAMA | Modern Art Museum Amsterdam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --red: #E63946;
+            --blue: #1D3557;
+            --yellow: #FFB703;
+            --black: #0A0A0A;
+            --white: #FAFAFA;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        /* Mondrian grid - more refined */
+        .mondrian-composition {
+            position: relative;
+            min-height: 100vh;
+            background: var(--white);
+            overflow: hidden;
+        }
+
+        /* Large geometric blocks */
+        .geo-block {
+            position: absolute;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .geo-block:hover {
+            transform: scale(1.02);
+            z-index: 10;
+        }
+
+        /* Header area */
+        .header-block {
+            top: 0;
+            left: 0;
+            width: 25%;
+            height: 35vh;
+            background: var(--blue);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem;
+            color: var(--white);
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+        }
+
+        .logo span { color: var(--yellow); }
+
+        .nav-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: auto;
+        }
+
+        .nav-vertical a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .nav-vertical a::after {
+            content: '';
+            position: absolute;
+            left: -1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0.5rem;
+            height: 2px;
+            background: var(--yellow);
+            opacity: 0;
+            transition: all 0.2s;
+        }
+
+        .nav-vertical a:hover::after {
+            opacity: 1;
+            width: 1rem;
+        }
+
+        /* Hero area */
+        .hero-block {
+            top: 0;
+            left: 25%;
+            width: 50%;
+            height: 55vh;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem;
+            border-left: 8px solid var(--black);
+            border-right: 8px solid var(--black);
+            border-bottom: 8px solid var(--black);
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            line-height: 0.85;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-title .dutch {
+            color: var(--red);
+            font-style: italic;
+        }
+
+        /* Visit info block */
+        .visit-block {
+            top: 0;
+            right: 0;
+            width: 25%;
+            height: 55vh;
+            background: var(--red);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+            color: var(--white);
+        }
+
+        .visit-block h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1.5rem;
+        }
+
+        .visit-block p {
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .visit-block .highlight {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        /* Exhibition teasers */
+        .exhibition-1 {
+            top: 35%;
+            left: 0;
+            width: 40%;
+            height: 25vh;
+            background: var(--yellow);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            border-top: 8px solid var(--black);
+        }
+
+        .exhibition-1 h4 {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            margin-bottom: 0.5rem;
+            opacity: 0.6;
+        }
+
+        .exhibition-1 h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        .exhibition-2 {
+            top: 35%;
+            left: 40%;
+            width: 35%;
+            height: 25vh;
+            background: var(--black);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .exhibition-2 h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .exhibition-2 p {
+            font-size: 0.75rem;
+            color: var(--yellow);
+            margin-top: 0.5rem;
+        }
+
+        .exhibition-3 {
+            top: 55%;
+            left: 75%;
+            width: 25%;
+            height: 30vh;
+            background: var(--blue);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            border-left: 8px solid var(--black);
+        }
+
+        .exhibition-3 h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        /* Collection scatter */
+        .artist-scatter {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .artist-label {
+            position: absolute;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            padding: 0.5rem 1rem;
+            background: var(--black);
+            color: var(--white);
+            transition: all 0.3s;
+            cursor: pointer;
+            pointer-events: auto;
+        }
+
+        .artist-label:hover {
+            transform: scale(1.1);
+            box-shadow: 4px 4px 0 var(--red);
+        }
+
+        .artist-label:nth-child(3n) { background: var(--red); }
+        .artist-label:nth-child(4) { background: var(--yellow); color: var(--black); }
+        .artist-label:nth-child(5) { background: var(--blue); }
+
+        /* CTA block */
+        .cta-block {
+            bottom: 0;
+            left: 0;
+            width: 30%;
+            height: 15vh;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-top: 8px solid var(--black);
+        }
+
+        .cta-block a {
+            background: var(--yellow);
+            color: var(--black);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.2s;
+        }
+
+        .cta-block a:hover {
+            background: var(--red);
+            color: var(--white);
+            transform: translate(-2px, -2px);
+            box-shadow: 2px 2px 0 var(--blue);
+        }
+
+        /* Sections below */
+        section {
+            padding: 6rem 2rem;
+            border-top: 8px solid var(--black);
+        }
+
+        .section-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            line-height: 0.9;
+            letter-spacing: -0.03em;
+        }
+
+        .section-title span { color: var(--red); }
+
+        .section-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            padding-top: 2rem;
+        }
+
+        .exhibition-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .exhibition-item {
+            background: var(--black);
+            color: var(--white);
+            padding: 3rem 2rem;
+            transition: all 0.3s;
+        }
+
+        .exhibition-item:nth-child(2) { background: var(--red); }
+        .exhibition-item:nth-child(3) { background: var(--blue); grid-column: span 2; }
+
+        .exhibition-item h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .exhibition-item p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .collection-item {
+            background: var(--black);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .collection-item:nth-child(3n) { background: var(--red); }
+        .collection-item:nth-child(4) { background: var(--blue); grid-column: span 2; }
+        .collection-item:nth-child(7) { background: var(--yellow); color: var(--black); }
+
+        .collection-item h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .collection-item p {
+            font-size: 0.65rem;
+            opacity: 0.7;
+        }
+
+        .collection-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 0 rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        footer h4 {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .mondrian-composition {
+                min-height: auto;
+            }
+
+            .geo-block {
+                position: relative !important;
+                width: 100% !important;
+                height: auto !important;
+            }
+
+            .section-header {
+                grid-template-columns: 1fr;
+            }
+
+            .exhibition-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exhibition-item:nth-child(3) {
+                grid-column: span 1;
+            }
+
+            .collection-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .collection-item:nth-child(4) {
+                grid-column: span 1;
+            }
+
+            footer {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mondrian-composition">
+        <!-- Header -->
+        <div class="geo-block header-block">
+            <div class="logo">MAMA<span>.</span></div>
+            <nav class="nav-vertical">
+                <a href="#exhibitions">Exhibitions</a>
+                <a href="#collection">Collection</a>
+                <a href="#visit">Visit</a>
+            </nav>
+        </div>
+
+        <!-- Hero -->
+        <div class="geo-block hero-block">
+            <h1 class="hero-title">
+                DUTCH<br>
+                <span class="dutch">MODERN</span><br>
+                TODAY
+            </h1>
+        </div>
+
+        <!-- Visit Info -->
+        <div class="geo-block visit-block">
+            <h3>Visit</h3>
+            <p>Museumplein 10<br>Amsterdam</p>
+            <div class="highlight">Open 10—18</div>
+            <p>Tickets €20</p>
+        </div>
+
+        <!-- Exhibition Teasers -->
+        <div class="geo-block exhibition-1">
+            <h4>01</h4>
+            <h3>Color in Motion</h3>
+        </div>
+
+        <div class="geo-block exhibition-2">
+            <h3>Geometric Dreams</h3>
+            <p>Through April 2026</p>
+        </div>
+
+        <div class="geo-block exhibition-3">
+            <h3>Digital De Stijl</h3>
+            <p>Through May</p>
+        </div>
+
+        <!-- CTA -->
+        <div class="geo-block cta-block">
+            <a href="#visit">Plan Your Visit</a>
+        </div>
+
+        <!-- Scattered Artist Labels -->
+        <div class="artist-scatter">
+            <div class="artist-label" style="top: 40%; left: 8%;">Mondrian</div>
+            <div class="artist-label" style="top: 60%; left: 35%;">Van Doesburg</div>
+            <div class="artist-label" style="top: 45%; right: 30%;">Vantongerloo</div>
+            <div class="artist-label" style="top: 75%; left: 15%;">Huszar</div>
+            <div class="artist-label" style="top: 50%; right: 5%;">Rietveld</div>
+        </div>
+    </div>
+
+    <section id="exhibitions">
+        <div class="section-header">
+            <h2 class="section-title">Current <span>Shows</span></h2>
+            <div class="section-description">
+                <p>Experience the dynamic relationship between color, form, and movement in our current exhibitions. From contemporary interpretations of De Stijl to groundbreaking digital art, MAMA presents the best in modern Dutch art.</p>
+            </div>
+        </div>
+
+        <div class="exhibition-grid">
+            <div class="exhibition-item">
+                <h3>Color in Motion</h3>
+                <p>An exploration of movement through color in contemporary art. Features 12 international artists pushing color theory boundaries.</p>
+                <br>
+                <p><strong>Gallery A</strong><br>Through March 2026</p>
+            </div>
+
+            <div class="exhibition-item">
+                <h3>Geometric Dreams</h3>
+                <p>Abstract compositions challenging perception of form and space. Brings together geometric abstraction across centuries.</p>
+                <br>
+                <p><strong>Gallery B</strong><br>Through April 2026</p>
+            </div>
+
+            <div class="exhibition-item">
+                <h3>Digital De Stijl</h3>
+                <p>Reimagining Mondrian's principles for the digital age. Interactive installations, algorithmic art, and VR experiences.</p>
+                <br>
+                <p><strong>Gallery C</strong><br>Through May 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="collection">
+        <div class="section-header">
+            <h2 class="section-title">The <span>Collection</span></h2>
+            <div class="section-description">
+                <p>Our collection spans the De Stijl movement to contemporary digital art, featuring works by the most influential Dutch artists of the 20th century.</p>
+            </div>
+        </div>
+
+        <div class="collection-grid">
+            <div class="collection-item">
+                <h4>Mondrian</h4>
+                <p>1872—1944</p>
+            </div>
+            <div class="collection-item">
+                <h4>Van Doesburg</h4>
+                <p>1883—1931</p>
+            </div>
+            <div class="collection-item">
+                <h4>Vantongerloo</h4>
+                <p>1886—1965</p>
+            </div>
+            <div class="collection-item">
+                <h4>Huszar</h4>
+                <p>1891—1960</p>
+            </div>
+            <div class="collection-item">
+                <h4>Brinkman</h4>
+                <p>1902—1949</p>
+            </div>
+            <div class="collection-item">
+                <h4>Rietveld</h4>
+                <p>1888—1964</p>
+            </div>
+            <div class="collection-item">
+                <h4>Oud</h4>
+                <p>1890—1963</p>
+            </div>
+            <div class="collection-item">
+                <h4>Van der Leck</h4>
+                <p>1876—1958</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="visit">
+        <div>
+            <h4>Contact</h4>
+            <p>info@mama.nl</p>
+            <p>+31 20 573 2911</p>
+        </div>
+        <div>
+            <h4>Location</h4>
+            <p>Museumplein 10</p>
+            <p>1071 DJ Amsterdam</p>
+            <p>The Netherlands</p>
+        </div>
+        <div>
+            <h4>Hours</h4>
+            <p>Tue—Sun: 10:00—18:00</p>
+            <p>Fri: 10:00—22:00</p>
+            <p>Mon: Closed</p>
+        </div>
+    </footer>
+</body>
+</html>

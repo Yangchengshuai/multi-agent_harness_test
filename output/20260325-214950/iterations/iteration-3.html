@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAMA | Modern Art Museum Amsterdam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --red: #E63946;
+            --blue: #1D3557;
+            --yellow: #FFB703;
+            --black: #0A0A0A;
+            --white: #FAFAFA;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* TRUE Mondrian-inspired geometric composition */
+        .mondrian-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 3fr 2fr 1fr 4fr 2fr;
+            grid-template-rows: 1fr 2fr 1fr 3fr 1fr;
+            gap: 4px;
+            background: var(--black);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .mondrian-cell {
+            background: var(--white);
+            transition: background 0.3s;
+        }
+
+        .mondrian-cell.red { background: var(--red); }
+        .mondrian-cell.blue { background: var(--blue); }
+        .mondrian-cell.yellow { background: var(--yellow); }
+
+        /* Content OVER the grid, not in boxes */
+        .content-layer {
+            position: relative;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .content-layer > * {
+            pointer-events: auto;
+        }
+
+        /* Logo as a geometric element */
+        .logo {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+            z-index: 100;
+        }
+
+        .logo .M { color: var(--blue); }
+        .logo .A { color: var(--red); }
+        .logo .M2 { color: var(--yellow); }
+        .logo .A2 { color: var(--black); }
+
+        /* Navigation as geometric shapes */
+        .nav-shapes {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 100;
+        }
+
+        .nav-shape {
+            width: 3rem;
+            height: 3rem;
+            background: var(--black);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .nav-shape:hover {
+            background: var(--red);
+            transform: scale(1.1);
+        }
+
+        /* Hero statement */
+        .hero-statement {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(4rem, 15vw, 12rem);
+            font-weight: 700;
+            line-height: 0.85;
+            text-align: center;
+            letter-spacing: -0.04em;
+            z-index: 50;
+            mix-blend-mode: multiply;
+        }
+
+        .hero-statement .line {
+            display: block;
+        }
+
+        .hero-statement .dutch {
+            color: var(--red);
+            font-style: italic;
+        }
+
+        /* Exhibition info as floating text blocks */
+        .exhibition-blocks {
+            position: fixed;
+            bottom: 4rem;
+            left: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 2rem;
+            z-index: 50;
+        }
+
+        .exhibition-block {
+            flex: 1;
+            padding: 1.5rem;
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .exhibition-block:nth-child(2) {
+            background: var(--red);
+        }
+
+        .exhibition-block:nth-child(3) {
+            background: var(--yellow);
+            color: var(--black);
+        }
+
+        .exhibition-number {
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            margin-bottom: 0.5rem;
+            opacity: 0.6;
+        }
+
+        .exhibition-block h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .exhibition-block p {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        /* Thick geometric lines (TRUE Mondrian) */
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .grid-line {
+            position: absolute;
+            background: var(--black);
+        }
+
+        .grid-line.vertical {
+            width: 8px;
+            height: 100%;
+        }
+
+        .grid-line.horizontal {
+            width: 100%;
+            height: 8px;
+        }
+
+        /* Collection as scattered elements */
+        .collection-scatter {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .artist-name {
+            position: absolute;
+            font-size: clamp(0.6rem, 1vw, 0.8rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            opacity: 0.3;
+            transition: all 0.3s;
+            cursor: pointer;
+            pointer-events: auto;
+        }
+
+        .artist-name:hover {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .artist-name:nth-child(3n) { color: var(--red); }
+        .artist-name:nth-child(3n+1) { color: var(--blue); }
+        .artist-name:nth-child(5) { color: var(--yellow); }
+
+        /* Visit info as minimal text */
+        .visit-minimal {
+            position: fixed;
+            top: 20%;
+            right: 4rem;
+            text-align: right;
+            z-index: 60;
+        }
+
+        .visit-minimal p {
+            font-size: 0.7rem;
+            margin-bottom: 0.25rem;
+            opacity: 0.6;
+        }
+
+        .visit-minimal .highlight {
+            font-size: 1rem;
+            font-weight: 700;
+            opacity: 1;
+        }
+
+        /* Scroll indicator */
+        .scroll-hint {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            opacity: 0.4;
+            animation: pulse 2s infinite;
+            z-index: 60;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Sections below the fold */
+        .content-section {
+            position: relative;
+            min-height: 100vh;
+            padding: 6rem 2rem;
+            border-top: 8px solid var(--black);
+        }
+
+        .section-heading {
+            font-size: clamp(2rem, 8vw, 6rem);
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: -0.03em;
+            margin-bottom: 3rem;
+        }
+
+        .section-heading span {
+            color: var(--red);
+        }
+
+        .exhibition-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 6rem;
+        }
+
+        .exhibition-detail-text h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .exhibition-detail-visual {
+            aspect-ratio: 16/9;
+            background: var(--black);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exhibition-detail-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--red) 25%, transparent 25%),
+                        linear-gradient(-45deg, var(--red) 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, var(--blue) 75%),
+                        linear-gradient(-45deg, transparent 75%, var(--blue) 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            opacity: 0.1;
+        }
+
+        .collection-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .artist-block {
+            background: var(--black);
+            color: var(--white);
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .artist-block:nth-child(3n) { background: var(--red); }
+        .artist-block:nth-child(4) { background: var(--blue); grid-column: span 2; }
+        .artist-block:nth-child(7) { background: var(--yellow); color: var(--black); }
+
+        .artist-block h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .artist-block p {
+            font-size: 0.7rem;
+            opacity: 0.7;
+        }
+
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer p {
+            font-size: 0.7rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .logo { font-size: 3rem; }
+            .hero-statement { font-size: 3rem; }
+            .exhibition-blocks { flex-direction: column; }
+            .exhibition-detail { grid-template-columns: 1fr; }
+            .artist-block:nth-child(4) { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- TRUE Mondrian grid background -->
+    <div class="mondrian-grid">
+        <div class="mondrian-cell yellow"></div>
+        <div class="mondrian-cell"></div>
+        <div class="mondrian-cell red"></div>
+        <div class="mondrian-cell"></div>
+        <div class="mondrian-cell blue"></div>
+
+        <div class="mondrian-cell"></div>
+        <div class="mondrian-cell blue"></div>
+        <div class="mondrian-cell"></div>
+        <div class="mondrian-cell yellow"></div>
+        <div class="mondrian-cell"></div>
+
+        <div class="mondrian-cell red"></div>
+        <div class="mondrian-cell"></div>
+        <div class="mondrian-cell"></div>
+        <div class="mondrian-cell"></div>
+        <div class="mondrian-cell"></div>
+
+        <div class="mondrian-cell"></div>
+        <div class="mondrian-cell yellow"></div>
+        <div class="mondrian-cell"></div>
+        <div class="mondrian-cell red"></div>
+        <div class="mondrian-cell"></div>
+
+        <div class="mondrian-cell"></div>
+        <div class="mondrian-cell"></div>
+        <div class="mondrian-cell blue"></div>
+        <div class="mondrian-cell"></div>
+        <div class="mondrian-cell"></div>
+    </div>
+
+    <!-- Thick geometric grid lines -->
+    <div class="grid-lines">
+        <div class="grid-line vertical" style="left: 20%;"></div>
+        <div class="grid-line vertical" style="left: 60%;"></div>
+        <div class="grid-line vertical" style="left: 85%;"></div>
+        <div class="grid-line horizontal" style="top: 25%;"></div>
+        <div class="grid-line horizontal" style="top: 70%;"></div>
+    </div>
+
+    <!-- Scattered artist names -->
+    <div class="collection-scatter">
+        <div class="artist-name" style="top: 15%; left: 5%;">Mondrian</div>
+        <div class="artist-name" style="top: 35%; left: 12%;">Van Doesburg</div>
+        <div class="artist-name" style="top: 20%; left: 45%;">Vantongerloo</div>
+        <div class="artist-name" style="top: 60%; left: 30%;">Huszar</div>
+        <div class="artist-name" style="top: 45%; left: 70%;">Brinkman</div>
+        <div class="artist-name" style="top: 75%; left: 55%;">Rietveld</div>
+        <div class="artist-name" style="top: 25%; left: 88%;">Oud</div>
+        <div class="artist-name" style="top: 80%; left: 20%;">Van der Leck</div>
+    </div>
+
+    <!-- Content -->
+    <div class="content-layer">
+        <div class="logo">
+            <span class="M">M</span><span class="A">A</span><span class="M2">M</span><span class="A2">A</span>
+        </div>
+
+        <div class="nav-shapes">
+            <a href="#exhibitions" class="nav-shape">Exp</a>
+            <a href="#collection" class="nav-shape">Col</a>
+            <a href="#visit" class="nav-shape">See</a>
+        </div>
+
+        <div class="hero-statement">
+            <span class="line">DUTCH</span>
+            <span class="line dutch">MODERN</span>
+            <span class="line">TODAY</span>
+        </div>
+
+        <div class="visit-minimal">
+            <p>Museumplein 10, Amsterdam</p>
+            <p class="highlight">Open 10—18</p>
+            <p>Tickets €20</p>
+        </div>
+
+        <div class="exhibition-blocks">
+            <div class="exhibition-block">
+                <div class="exhibition-number">01</div>
+                <h3>Color in Motion</h3>
+                <p>Through March 2026</p>
+            </div>
+            <div class="exhibition-block">
+                <div class="exhibition-number">02</div>
+                <h3>Geometric Dreams</h3>
+                <p>Through April 2026</p>
+            </div>
+            <div class="exhibition-block">
+                <div class="exhibition-number">03</div>
+                <h3>Digital De Stijl</h3>
+                <p>Through May 2026</p>
+            </div>
+        </div>
+
+        <div class="scroll-hint">Explore</div>
+    </div>
+
+    <section id="exhibitions" class="content-section">
+        <h2 class="section-heading">Current <span>Shows</span></h2>
+
+        <div class="exhibition-detail">
+            <div class="exhibition-detail-text">
+                <h3>Color in Motion</h3>
+                <p>An exploration of how color moves through space and time in contemporary art. Featuring works by 12 international artists who push the boundaries of color theory.</p>
+                <br>
+                <p><strong>March 1 — March 30, 2026</strong><br>Gallery A</p>
+            </div>
+            <div class="exhibition-detail-visual"></div>
+        </div>
+
+        <div class="exhibition-detail">
+            <div class="exhibition-detail-text">
+                <h3>Geometric Dreams</h3>
+                <p>Abstract compositions that challenge our perception of form and space. This exhibition brings together geometric abstraction from the 20th and 21st centuries.</p>
+                <br>
+                <p><strong>April 1 — April 30, 2026</strong><br>Gallery B</p>
+            </div>
+            <div class="exhibition-detail-visual"></div>
+        </div>
+    </section>
+
+    <section id="collection" class="content-section">
+        <h2 class="section-heading">The <span>Collection</span></h2>
+
+        <div class="collection-showcase">
+            <div class="artist-block">
+                <h4>Mondrian</h4>
+                <p>1872—1944</p>
+            </div>
+            <div class="artist-block">
+                <h4>Van Doesburg</h4>
+                <p>1883—1931</p>
+            </div>
+            <div class="artist-block">
+                <h4>Vantongerloo</h4>
+                <p>1886—1965</p>
+            </div>
+            <div class="artist-block">
+                <h4>Huszar</h4>
+                <p>1891—1960</p>
+            </div>
+            <div class="artist-block">
+                <h4>Brinkman</h4>
+                <p>1902—1949</p>
+            </div>
+            <div class="artist-block">
+                <h4>Rietveld</h4>
+                <p>1888—1964</p>
+            </div>
+            <div class="artist-block">
+                <h4>Oud</h4>
+                <p>1890—1963</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Modern Art Museum Amsterdam</p>
+        <p>info@mama.nl</p>
+    </footer>
+</body>
+</html>
