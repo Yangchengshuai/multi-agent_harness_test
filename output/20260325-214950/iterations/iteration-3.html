@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAMA | Modern Art Museum Amsterdam</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>MAMA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -28,7 +28,7 @@
             cursor: crosshair;
         }
 
-        /* TRUE Mondrian-inspired geometric composition */
+        /* TRUE Mondrian grid background */
         .mondrian-grid {
             position: fixed;
             top: 0;
@@ -41,7 +41,6 @@
             gap: 4px;
             background: var(--black);
             z-index: 0;
-            pointer-events: none;
         }
 
         .mondrian-cell {
@@ -53,24 +52,19 @@
         .mondrian-cell.blue { background: var(--blue); }
         .mondrian-cell.yellow { background: var(--yellow); }
 
-        /* Content OVER the grid, not in boxes */
+        /* Content OVER the grid */
         .content-layer {
             position: relative;
             z-index: 1;
-            pointer-events: none;
         }
 
-        .content-layer > * {
-            pointer-events: auto;
-        }
-
-        /* Logo as a geometric element */
+        /* Logo as geometric element */
         .logo {
             position: fixed;
             top: 2rem;
             left: 2rem;
             font-size: 5rem;
-            font-weight: 700;
+            font-weight: 900;
             line-height: 0.8;
             letter-spacing: -0.05em;
             z-index: 100;
@@ -100,6 +94,7 @@
             align-items: center;
             justify-content: center;
             text-decoration: none;
+            font-family: 'Space Mono', monospace;
             font-size: 0.65rem;
             font-weight: 700;
             text-transform: uppercase;
@@ -118,7 +113,7 @@
             left: 50%;
             transform: translate(-50%, -50%);
             font-size: clamp(4rem, 15vw, 12rem);
-            font-weight: 700;
+            font-weight: 900;
             line-height: 0.85;
             text-align: center;
             letter-spacing: -0.04em;
@@ -126,16 +121,12 @@
             mix-blend-mode: multiply;
         }
 
-        .hero-statement .line {
-            display: block;
-        }
-
         .hero-statement .dutch {
             color: var(--red);
             font-style: italic;
         }
 
-        /* Exhibition info as floating text blocks */
+        /* Exhibition info as floating blocks */
         .exhibition-blocks {
             position: fixed;
             bottom: 4rem;
@@ -163,6 +154,7 @@
         }
 
         .exhibition-number {
+            font-family: 'Space Mono', monospace;
             font-size: 0.6rem;
             font-weight: 700;
             letter-spacing: 0.2em;
@@ -174,15 +166,9 @@
             font-size: 1.2rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
-            line-height: 1.2;
         }
 
-        .exhibition-block p {
-            font-size: 0.75rem;
-            opacity: 0.9;
-        }
-
-        /* Thick geometric lines (TRUE Mondrian) */
+        /* Thick geometric lines */
         .grid-lines {
             position: fixed;
             top: 0;
@@ -221,6 +207,7 @@
 
         .artist-name {
             position: absolute;
+            font-family: 'Space Mono', monospace;
             font-size: clamp(0.6rem, 1vw, 0.8rem);
             font-weight: 700;
             text-transform: uppercase;
@@ -269,6 +256,7 @@
             bottom: 2rem;
             left: 50%;
             transform: translateX(-50%);
+            font-family: 'Space Mono', monospace;
             font-size: 0.6rem;
             text-transform: uppercase;
             letter-spacing: 0.2em;
@@ -282,7 +270,7 @@
             50% { opacity: 0.8; }
         }
 
-        /* Sections below the fold */
+        /* Sections below */
         .content-section {
             position: relative;
             min-height: 100vh;
@@ -292,14 +280,10 @@
 
         .section-heading {
             font-size: clamp(2rem, 8vw, 6rem);
-            font-weight: 700;
+            font-weight: 900;
             line-height: 0.9;
             letter-spacing: -0.03em;
             margin-bottom: 3rem;
-        }
-
-        .section-heading span {
-            color: var(--red);
         }
 
         .exhibition-detail {
@@ -338,44 +322,16 @@
             opacity: 0.1;
         }
 
-        .collection-showcase {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-        }
-
-        .artist-block {
-            background: var(--black);
-            color: var(--white);
-            padding: 2rem;
-            transition: all 0.3s;
-        }
-
-        .artist-block:nth-child(3n) { background: var(--red); }
-        .artist-block:nth-child(4) { background: var(--blue); grid-column: span 2; }
-        .artist-block:nth-child(7) { background: var(--yellow); color: var(--black); }
-
-        .artist-block h4 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .artist-block p {
-            font-size: 0.7rem;
-            opacity: 0.7;
-        }
-
         footer {
             background: var(--black);
             color: var(--white);
             padding: 4rem 2rem;
             display: flex;
             justify-content: space-between;
-            align-items: center;
         }
 
         footer p {
+            font-family: 'Space Mono', monospace;
             font-size: 0.7rem;
             opacity: 0.6;
         }
@@ -384,13 +340,11 @@
             .logo { font-size: 3rem; }
             .hero-statement { font-size: 3rem; }
             .exhibition-blocks { flex-direction: column; }
-            .exhibition-detail { grid-template-columns: 1fr; }
-            .artist-block:nth-child(4) { grid-column: span 1; }
         }
     </style>
 </head>
 <body>
-    <!-- TRUE Mondrian grid background -->
+    <!-- Mondrian grid background -->
     <div class="mondrian-grid">
         <div class="mondrian-cell yellow"></div>
         <div class="mondrian-cell"></div>
@@ -423,7 +377,7 @@
         <div class="mondrian-cell"></div>
     </div>
 
-    <!-- Thick geometric grid lines -->
+    <!-- Thick geometric lines -->
     <div class="grid-lines">
         <div class="grid-line vertical" style="left: 20%;"></div>
         <div class="grid-line vertical" style="left: 60%;"></div>
@@ -457,9 +411,9 @@
         </div>
 
         <div class="hero-statement">
-            <span class="line">DUTCH</span>
-            <span class="line dutch">MODERN</span>
-            <span class="line">TODAY</span>
+            DUTCH<br>
+            <span class="dutch">MODERN</span><br>
+            TODAY
         </div>
 
         <div class="visit-minimal">
@@ -486,16 +440,16 @@
             </div>
         </div>
 
-        <div class="scroll-hint">Explore</div>
+        <div class="scroll-hint">Scroll</div>
     </div>
 
-    <section id="exhibitions" class="content-section">
-        <h2 class="section-heading">Current <span>Shows</span></h2>
+    <section class="content-section">
+        <h2 class="section-heading">Current <span style="color: var(--red);">Shows</span></h2>
 
         <div class="exhibition-detail">
             <div class="exhibition-detail-text">
                 <h3>Color in Motion</h3>
-                <p>An exploration of how color moves through space and time in contemporary art. Featuring works by 12 international artists who push the boundaries of color theory.</p>
+                <p>An exploration of how color moves through space and time in contemporary art.</p>
                 <br>
                 <p><strong>March 1 — March 30, 2026</strong><br>Gallery A</p>
             </div>
@@ -505,46 +459,11 @@
         <div class="exhibition-detail">
             <div class="exhibition-detail-text">
                 <h3>Geometric Dreams</h3>
-                <p>Abstract compositions that challenge our perception of form and space. This exhibition brings together geometric abstraction from the 20th and 21st centuries.</p>
+                <p>Abstract compositions that challenge our perception of form and space.</p>
                 <br>
                 <p><strong>April 1 — April 30, 2026</strong><br>Gallery B</p>
             </div>
             <div class="exhibition-detail-visual"></div>
-        </div>
-    </section>
-
-    <section id="collection" class="content-section">
-        <h2 class="section-heading">The <span>Collection</span></h2>
-
-        <div class="collection-showcase">
-            <div class="artist-block">
-                <h4>Mondrian</h4>
-                <p>1872—1944</p>
-            </div>
-            <div class="artist-block">
-                <h4>Van Doesburg</h4>
-                <p>1883—1931</p>
-            </div>
-            <div class="artist-block">
-                <h4>Vantongerloo</h4>
-                <p>1886—1965</p>
-            </div>
-            <div class="artist-block">
-                <h4>Huszar</h4>
-                <p>1891—1960</p>
-            </div>
-            <div class="artist-block">
-                <h4>Brinkman</h4>
-                <p>1902—1949</p>
-            </div>
-            <div class="artist-block">
-                <h4>Rietveld</h4>
-                <p>1888—1964</p>
-            </div>
-            <div class="artist-block">
-                <h4>Oud</h4>
-                <p>1890—1963</p>
-            </div>
         </div>
     </section>
 

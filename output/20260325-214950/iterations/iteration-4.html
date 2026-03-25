@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MAMA | Modern Art Museum Amsterdam</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -31,7 +31,7 @@
             overflow-x: hidden;
         }
 
-        /* Mondrian grid - more refined */
+        /* Refined Mondrian composition */
         .mondrian-composition {
             position: relative;
             min-height: 100vh;
@@ -39,7 +39,6 @@
             overflow: hidden;
         }
 
-        /* Large geometric blocks */
         .geo-block {
             position: absolute;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -137,7 +136,7 @@
             font-style: italic;
         }
 
-        /* Visit info block */
+        /* Visit info */
         .visit-block {
             top: 0;
             right: 0;
@@ -242,14 +241,7 @@
             color: var(--white);
         }
 
-        /* Collection scatter */
-        .artist-scatter {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-
+        /* Artist labels */
         .artist-label {
             position: absolute;
             font-size: 0.65rem;
@@ -261,7 +253,6 @@
             color: var(--white);
             transition: all 0.3s;
             cursor: pointer;
-            pointer-events: auto;
         }
 
         .artist-label:hover {
@@ -273,7 +264,7 @@
         .artist-label:nth-child(4) { background: var(--yellow); color: var(--black); }
         .artist-label:nth-child(5) { background: var(--blue); }
 
-        /* CTA block */
+        /* CTA */
         .cta-block {
             bottom: 0;
             left: 0;
@@ -476,42 +467,43 @@
             </h1>
         </div>
 
-        <!-- Visit Info -->
+        <!-- Visit -->
         <div class="geo-block visit-block">
             <h3>Visit</h3>
-            <p>Museumplein 10<br>Amsterdam</p>
+            <p>Museumplein 10</p>
+            <p>Amsterdam</p>
             <div class="highlight">Open 10—18</div>
             <p>Tickets €20</p>
         </div>
 
-        <!-- Exhibition Teasers -->
+        <!-- Exhibition 1 -->
         <div class="geo-block exhibition-1">
             <h4>01</h4>
             <h3>Color in Motion</h3>
         </div>
 
+        <!-- Exhibition 2 -->
         <div class="geo-block exhibition-2">
             <h3>Geometric Dreams</h3>
             <p>Through April 2026</p>
         </div>
 
+        <!-- Exhibition 3 -->
         <div class="geo-block exhibition-3">
             <h3>Digital De Stijl</h3>
             <p>Through May</p>
         </div>
 
+        <!-- Artist labels -->
+        <div class="artist-label" style="top: 40%; left: 8%;">Mondrian</div>
+        <div class="artist-label" style="top: 60%; left: 35%;">Van Doesburg</div>
+        <div class="artist-label" style="top: 45%; right: 30%;">Vantongerloo</div>
+        <div class="artist-label" style="top: 75%; left: 15%;">Huszar</div>
+        <div class="artist-label" style="top: 50%; right: 5%;">Rietveld</div>
+
         <!-- CTA -->
         <div class="geo-block cta-block">
-            <a href="#visit">Plan Your Visit</a>
-        </div>
-
-        <!-- Scattered Artist Labels -->
-        <div class="artist-scatter">
-            <div class="artist-label" style="top: 40%; left: 8%;">Mondrian</div>
-            <div class="artist-label" style="top: 60%; left: 35%;">Van Doesburg</div>
-            <div class="artist-label" style="top: 45%; right: 30%;">Vantongerloo</div>
-            <div class="artist-label" style="top: 75%; left: 15%;">Huszar</div>
-            <div class="artist-label" style="top: 50%; right: 5%;">Rietveld</div>
+            <a href="#visit">Plan Visit</a>
         </div>
     </div>
 
@@ -519,30 +511,30 @@
         <div class="section-header">
             <h2 class="section-title">Current <span>Shows</span></h2>
             <div class="section-description">
-                <p>Experience the dynamic relationship between color, form, and movement in our current exhibitions. From contemporary interpretations of De Stijl to groundbreaking digital art, MAMA presents the best in modern Dutch art.</p>
+                <p>Experience the dynamic relationship between color, form, and movement in our current exhibitions.</p>
             </div>
         </div>
 
         <div class="exhibition-grid">
             <div class="exhibition-item">
                 <h3>Color in Motion</h3>
-                <p>An exploration of movement through color in contemporary art. Features 12 international artists pushing color theory boundaries.</p>
+                <p>Explore movement through color in contemporary art. Features 12 international artists.</p>
                 <br>
-                <p><strong>Gallery A</strong><br>Through March 2026</p>
+                <p><strong>Gallery A</strong><br>March 2026</p>
             </div>
 
             <div class="exhibition-item">
                 <h3>Geometric Dreams</h3>
-                <p>Abstract compositions challenging perception of form and space. Brings together geometric abstraction across centuries.</p>
+                <p>Abstract compositions challenging perception of form and space.</p>
                 <br>
-                <p><strong>Gallery B</strong><br>Through April 2026</p>
+                <p><strong>Gallery B</strong><br>April 2026</p>
             </div>
 
             <div class="exhibition-item">
                 <h3>Digital De Stijl</h3>
-                <p>Reimagining Mondrian's principles for the digital age. Interactive installations, algorithmic art, and VR experiences.</p>
+                <p>Reimagining Mondrian's principles for the digital age. Interactive installations.</p>
                 <br>
-                <p><strong>Gallery C</strong><br>Through May 2026</p>
+                <p><strong>Gallery C</strong><br>May 2026</p>
             </div>
         </div>
     </section>
@@ -551,7 +543,7 @@
         <div class="section-header">
             <h2 class="section-title">The <span>Collection</span></h2>
             <div class="section-description">
-                <p>Our collection spans the De Stijl movement to contemporary digital art, featuring works by the most influential Dutch artists of the 20th century.</p>
+                <p>Our collection spans the De Stijl movement to contemporary digital art.</p>
             </div>
         </div>
 
@@ -601,13 +593,11 @@
             <h4>Location</h4>
             <p>Museumplein 10</p>
             <p>1071 DJ Amsterdam</p>
-            <p>The Netherlands</p>
         </div>
         <div>
             <h4>Hours</h4>
-            <p>Tue—Sun: 10:00—18:00</p>
-            <p>Fri: 10:00—22:00</p>
-            <p>Mon: Closed</p>
+            <p>Tue—Sun: 10—18</p>
+            <p>Fri: 10—22</p>
         </div>
     </footer>
 </body>
