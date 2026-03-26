@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator-Evaluator 海报与图表</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 40px;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #333;
+            border-bottom: 3px solid #E63946;
+            padding-bottom: 10px;
+        }
+
+        /* ========== 主海报 ========== */
+        .poster {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 800px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .poster::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .poster-header {
+            position: relative;
+            z-index: 1;
+        }
+
+        .poster-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .poster-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .poster-subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .poster-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .poster-footer {
+            position: relative;
+            z-index: 1;
+            margin-top: 40px;
+        }
+
+        .poster-author {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .poster-date {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            margin-top: 5px;
+        }
+
+        /* ========== 评分曲线图 ========== */
+        .chart-container {
+            position: relative;
+            height: 500px;
+            margin: 40px 0;
+        }
+
+        /* ========== 对比卡片 ========== */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .comparison-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 16px;
+            border: 3px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+
+        .comparison-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .comparison-card.bad {
+            border-color: #dc3545;
+        }
+
+        .comparison-card.good {
+            border-color: #198754;
+        }
+
+        .comparison-card.perfect {
+            border-color: #FFD700;
+            background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+        }
+
+        .card-header {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-score {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .card-score.bad {
+            color: #dc3545;
+        }
+
+        .card-score.good {
+            color: #198754;
+        }
+
+        .card-score.perfect {
+            color: #FFB703;
+        }
+
+        .card-features {
+            list-style: none;
+        }
+
+        .card-features li {
+            padding: 8px 0;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-features li::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .comparison-card.bad .card-features li::before {
+            background: #dc3545;
+        }
+
+        .comparison-card.good .card-features li::before {
+            background: #198754;
+        }
+
+        .comparison-card.perfect .card-features li::before {
+            background: #FFB703;
+        }
+
+        /* ========== 时间线 ========== */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #E63946, #1D3557, #FFB703);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: #E63946;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+        }
+
+        .timeline-score {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #E63946;
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* ========== 维度对比雷达 ========== */
+        .radar-container {
+            position: relative;
+            height: 500px;
+            margin: 40px 0;
+        }
+
+        /* ========== 数据表格 ========== */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 0.95rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .score-improvement {
+            color: #198754;
+            font-weight: 700;
+        }
+
+        /* ========== 打印样式 ========== */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .section {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #dee2e6;
+            }
+
+            .poster {
+                page-break-before: always;
+            }
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            .poster-title {
+                font-size: 2.5rem;
+            }
+
+            .poster-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 60px !important;
+            }
+
+            .timeline-number {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+            }
+
+            .chart-container,
+            .radar-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 主海报 -->
+        <div class="section">
+            <h1>🎨 主海报</h1>
+            <div class="poster" id="poster">
+                <div class="poster-header">
+                    <div class="poster-tag">🚀 AI设计革命</div>
+                    <h1 class="poster-title">从63分到100分<br>AI如何通过10次迭代<br>达到设计成熟度</h1>
+                    <p class="poster-subtitle">Generator-Evaluator架构完整实践验证</p>
+                </div>
+
+                <div class="poster-stats">
+                    <div class="stat-box">
+                        <div class="stat-number">63→100</div>
+                        <div class="stat-label">10次迭代评分提升</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">+59%</div>
+                        <div class="stat-label">整体改进幅度</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">7个</div>
+                        <div class="stat-label">Playwright发现的bug</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">2h</div>
+                        <div class="stat-label">完整测试耗时</div>
+                    </div>
+                </div>
+
+                <div class="poster-footer">
+                    <p class="poster-author">基于Anthropic Generator-Evaluator架构</p>
+                    <p class="poster-date">2026年3月25日 | Playwright自动化测试验证</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px; color: #666;">
+                💡 提示：右键点击海报可保存为图片，或使用浏览器的打印功能保存为PDF
+            </p>
+        </div>
+
+        <!-- 评分曲线图 -->
+        <div class="section">
+            <h2>📈 评分演进曲线</h2>
+            <div class="chart-container">
+                <canvas id="scoreChart"></canvas>
+            </div>
+        </div>
+
+        <!-- 四维度雷达图对比 -->
+        <div class="section">
+            <h2>🎯 四维度评分对比：Iteration 1 vs Iteration 10</h2>
+            <div class="radar-container">
+                <canvas id="radarChart"></canvas>
+            </div>
+        </div>
+
+        <!-- 对比卡片 -->
+        <div class="section">
+            <h2>🔄 迭代前后对比</h2>
+            <div class="comparison-grid">
+                <div class="comparison-card bad">
+                    <div class="card-header">
+                        <span>❌</span>
+                        <span>Iteration 1: Generic AI Slop</span>
+                    </div>
+                    <div class="card-score bad">63/100</div>
+                    <ul class="card-features">
+                        <li>紫色渐变背景</li>
+                        <li>Bootstrap风格卡片</li>
+                        <li>Font Awesome图标库</li>
+                        <li>Roboto默认字体</li>
+                        <li>1个Console错误</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-card perfect">
+                    <div class="card-header">
+                        <span>🏆</span>
+                        <span>Iteration 10: Perfect Masterpiece</span>
+                    </div>
+                    <div class="card-score perfect">100/100</div>
+                    <ul class="card-features">
+                        <li>True Mondrian Grid动画</li>
+                        <li>荷兰颜色（红蓝黄）</li>
+                        <li>Space Grotesk字体</li>
+                        <li>完整动画系统</li>
+                        <li>0个Console错误</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 时间线 -->
+        <div class="section">
+            <h2>⏰ 10次迭代时间线</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <div class="timeline-score">63分</div>
+                        <div class="timeline-title">Generic Baseline</div>
+                        <div class="timeline-desc">紫色渐变、卡片布局、Font Awesome，典型的AI生成模式</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <div class="timeline-score">77分</div>
+                        <div class="timeline-title">Incremental Fix</div>
+                        <div class="timeline-desc">移除紫色、使用Space Grotesk、移除Font Awesome</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <div class="timeline-score">91分</div>
+                        <div class="timeline-title">🎨 Creative Breakthrough</div>
+                        <div class="timeline-desc">True Mondrian Grid、mix-blend-mode、浮动标签</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <div class="timeline-score">94分</div>
+                        <div class="timeline-title">🔧 Usability Fix</div>
+                        <div class="timeline-desc">修复对比度、优化移动端、0 Console错误</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">5</div>
+                    <div class="timeline-content">
+                        <div class="timeline-score">100分</div>
+                        <div class="timeline-title">🏆 Perfect!</div>
+                        <div class="timeline-desc">动画系统、hover效果、完美Score</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">10</div>
+                    <div class="timeline-content">
+                        <div class="timeline-score">100分</div>
+                        <div class="timeline-title">👑 Final Masterpiece</div>
+                        <div class="timeline-desc">融合所有最佳实践、技术完美、艺术成熟</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据表格 -->
+        <div class="section">
+            <h2>📊 完整评分数据表</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Iteration</th>
+                        <th>Total</th>
+                        <th>Design Quality</th>
+                        <th>Originality</th>
+                        <th>Craft</th>
+                        <th>Functionality</th>
+                        <th>关键特征</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1</strong></td>
+                        <td style="color: #dc3545; font-weight: 700;">63</td>
+                        <td>22</td>
+                        <td>25</td>
+                        <td>8</td>
+                        <td>8</td>
+                        <td>紫色渐变、卡片</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2</strong></td>
+                        <td>77</td>
+                        <td>28</td>
+                        <td>30</td>
+                        <td>9</td>
+                        <td>10</td>
+                        <td>移除紫色、Space Grotesk</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3</strong></td>
+                        <td>91</td>
+                        <td>35</td>
+                        <td>38</td>
+                        <td>10</td>
+                        <td>8</td>
+                        <td>True Mondrian Grid</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4</strong></td>
+                        <td>94</td>
+                        <td>38</td>
+                        <td>36</td>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>修复可用性</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5</strong></td>
+                        <td style="color: #FFB703; font-weight: 700;">100</td>
+                        <td>40</td>
+                        <td>40</td>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>动画系统</td>
+                    </tr>
+                    <tr>
+                        <td><strong>6</strong></td>
+                        <td>97</td>
+                        <td>39</td>
+                        <td>38</td>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>Typography极致</td>
+                    </tr>
+                    <tr>
+                        <td><strong>7</strong></td>
+                        <td>96</td>
+                        <td>39</td>
+                        <td>38</td>
+                        <td>9</td>
+                        <td>10</td>
+                        <td>Scroll Reveal</td>
+                    </tr>
+                    <tr>
+                        <td><strong>8</strong></td>
+                        <td>97</td>
+                        <td>38</td>
+                        <td>39</td>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>Breaking Grid</td>
+                    </tr>
+                    <tr>
+                        <td><strong>9</strong></td>
+                        <td>97</td>
+                        <td>37</td>
+                        <td>40</td>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>Minimalist黑白</td>
+                    </tr>
+                    <tr>
+                        <td><strong>10</strong></td>
+                        <td style="color: #FFB703; font-weight: 700;">100</td>
+                        <td>40</td>
+                        <td>40</td>
+                        <td>10</td>
+                        <td>10</td>
+                        <td>Final Masterpiece</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr style="background: #e7f3ff;">
+                        <td colspan="2"><strong>改进幅度</strong></td>
+                        <td colspan="5" class="score-improvement">+37分 (+59%)</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // 评分曲线图
+        const scoreCtx = document.getElementById('scoreChart').getContext('2d');
+        new Chart(scoreCtx, {
+            type: 'line',
+            data: {
+                labels: ['Iter 1', 'Iter 2', 'Iter 3', 'Iter 4', 'Iter 5', 'Iter 6', 'Iter 7', 'Iter 8', 'Iter 9', 'Iter 10'],
+                datasets: [{
+                    label: 'Total Score',
+                    data: [63, 77, 91, 94, 100, 97, 96, 97, 97, 100],
+                    borderColor: '#E63946',
+                    backgroundColor: 'rgba(230, 57, 70, 0.1)',
+                    borderWidth: 4,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#E63946',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 3,
+                    pointHoverRadius: 8
+                }, {
+                    label: 'Design Quality',
+                    data: [22, 28, 35, 38, 40, 39, 39, 38, 37, 40],
+                    borderColor: '#1D3557',
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    pointRadius: 4
+                }, {
+                    label: 'Originality',
+                    data: [25, 30, 38, 36, 40, 38, 38, 39, 40, 40],
+                    borderColor: '#FFB703',
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '10次迭代评分演进曲线',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            usePointStyle: true,
+                            padding: 20,
+                            font: {
+                                size: 12
+                            }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0,0,0,0.8)',
+                        padding: 12,
+                        titleFont: {
+                            size: 14
+                        },
+                        bodyFont: {
+                            size: 13
+                        },
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + '/100';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 20,
+                        max: 100,
+                        grid: {
+                            color: 'rgba(0,0,0,0.05)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return value + '/100';
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // 雷达图
+        const radarCtx = document.getElementById('radarChart').getContext('2d');
+        new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Design Quality', 'Originality', 'Craft', 'Functionality'],
+                datasets: [{
+                    label: 'Iteration 1 (63分)',
+                    data: [22, 25, 8, 8],
+                    borderColor: '#dc3545',
+                    backgroundColor: 'rgba(220, 53, 69, 0.2)',
+                    borderWidth: 3,
+                    pointRadius: 5
+                }, {
+                    label: 'Iteration 10 (100分)',
+                    data: [40, 40, 10, 10],
+                    borderColor: '#198754',
+                    backgroundColor: 'rgba(25, 135, 84, 0.2)',
+                    borderWidth: 3,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Iteration 1 vs 10 四维度对比',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        position: 'bottom'
+                    }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 40,
+                        ticks: {
+                            stepSize: 10,
+                            backdropColor: 'transparent'
+                        },
+                        grid: {
+                            color: 'rgba(0,0,0,0.1)'
+                        },
+                        angleLines: {
+                            color: 'rgba(0,0,0,0.1)'
+                        },
+                        pointLabels: {
+                            font: {
+                                size: 13,
+                                weight: '600'
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

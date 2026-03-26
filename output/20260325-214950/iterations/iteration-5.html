@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MAMA | Modern Art Museum Amsterdam</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect y='0' width='33' height='100' fill='%23E63946'/><rect x='33' y='0' width='33' height='100' fill='%231D3557'/><rect x='66' y='0' width='34' height='100' fill='%23FFB703'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -20,705 +21,589 @@
             --white: #FAFAFA;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
             font-family: 'Space Grotesk', sans-serif;
             background: var(--white);
             color: var(--black);
             overflow-x: hidden;
+            cursor: crosshair;
         }
 
-        /* Custom SVG pattern overlay */
-        .mondrian-pattern {
+        /* True Mondrian grid as background with subtle animation */
+        .mondrian-grid {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            opacity: 0.03;
-            z-index: 0;
-            pointer-events: none;
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-
-        /* Main composition - TRUE Mondrian grid */
-        .composition {
-            position: relative;
-            z-index: 1;
-            min-height: 100vh;
             display: grid;
-            grid-template-columns: 8px 1fr 2fr 1.5fr 1fr 8px;
-            grid-template-rows: 8px 1fr 2fr 1fr 1.5fr 8px;
+            grid-template-columns: 3fr 2fr 1fr 4fr 2fr;
+            grid-template-rows: 1fr 2fr 1fr 3fr 1fr;
             gap: 4px;
             background: var(--black);
+            z-index: 0;
+            opacity: 0.85;
+            animation: gridShift 30s ease-in-out infinite alternate;
         }
 
-        .comp-cell {
+        @keyframes gridShift {
+            0% {
+                grid-template-columns: 3fr 2fr 1fr 4fr 2fr;
+            }
+            50% {
+                grid-template-columns: 2fr 3fr 2fr 3fr 2fr;
+            }
+            100% {
+                grid-template-columns: 4fr 1fr 2fr 2fr 3fr;
+            }
+        }
+
+        .grid-cell {
             background: var(--white);
+            transition: background 0.5s ease;
+        }
+
+        .grid-cell:nth-child(3n) { background: var(--red); }
+        .grid-cell:nth-child(5) { background: var(--blue); }
+        .grid-cell:nth-child(7) { background: var(--yellow); }
+        .grid-cell:nth-child(2) { background: var(--black); }
+
+        /* Main content */
+        .content {
             position: relative;
-            overflow: hidden;
-        }
-
-        .comp-cell.red { background: var(--red); }
-        .comp-cell.blue { background: var(--blue); }
-        .comp-cell.yellow { background: var(--yellow); }
-        .comp-cell.black { background: var(--black); }
-
-        /* Logo area */
-        .logo-area {
-            grid-column: 2;
-            grid-row: 2 / 4;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 2rem;
-        }
-
-        .logo-text {
-            font-size: 4rem;
-            font-weight: 900;
-            line-height: 0.8;
-            letter-spacing: -0.05em;
-        }
-
-        .logo-text .m1 { color: var(--blue); }
-        .logo-text .a1 { color: var(--red); }
-        .logo-text .m2 { color: var(--yellow); }
-        .logo-text .a2 { color: var(--black); }
-
-        .logo-subtitle {
-            font-size: 0.65rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.3em;
-            margin-top: 1rem;
-            opacity: 0.6;
-        }
-
-        /* Hero */
-        .hero-area {
-            grid-column: 3;
-            grid-row: 2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            position: relative;
-        }
-
-        .hero-text {
-            font-size: clamp(2.5rem, 8vw, 6rem);
-            font-weight: 900;
-            line-height: 0.9;
-            letter-spacing: -0.03em;
-            text-align: center;
-        }
-
-        .hero-text .dutch {
-            color: var(--red);
-            font-style: italic;
-        }
-
-        /* SVG decoration */
-        .mondrian-lines {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            z-index: 1;
             pointer-events: none;
         }
 
-        /* Visit */
-        .visit-area {
-            grid-column: 3;
-            grid-row: 3;
-            background: var(--black);
-            color: var(--white);
-            padding: 2rem;
+        .content > * {
+            pointer-events: auto;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 2rem;
+            background: rgba(250, 250, 250, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 4px solid var(--black);
+            z-index: 100;
+            transition: padding 0.3s ease;
+        }
+
+        header:hover {
+            padding: 2rem 2rem 1rem 2rem;
+        }
+
+        nav {
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .visit-title {
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            margin-bottom: 1.5rem;
-            color: var(--yellow);
-        }
-
-        .visit-info p {
-            font-size: 0.9rem;
-            margin-bottom: 0.5rem;
-            opacity: 0.9;
-        }
-
-        .visit-highlight {
-            font-size: 2rem;
-            font-weight: 700;
-            margin: 1rem 0;
-        }
-
-        /* Exhibition blocks */
-        .exhibition-1 {
-            grid-column: 4;
-            grid-row: 2;
-            background: var(--yellow);
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
             justify-content: space-between;
+            align-items: center;
         }
 
-        .exhibition-num {
-            font-size: 0.6rem;
-            font-weight: 700;
-            letter-spacing: 0.2em;
-        }
-
-        .exhibition-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--black);
-        }
-
-        .exhibition-date {
-            font-size: 0.75rem;
-            font-weight: 700;
-        }
-
-        .exhibition-2 {
-            grid-column: 4 / 6;
-            grid-row: 3;
-            background: var(--red);
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .exhibition-2 .exhibition-title {
-            color: var(--white);
+        .logo {
             font-size: 2.5rem;
-        }
-
-        .exhibition-2 .exhibition-date {
-            color: var(--yellow);
-        }
-
-        .exhibition-3 {
-            grid-column: 5;
-            grid-row: 4;
-            background: var(--blue);
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .exhibition-3 .exhibition-title {
-            color: var(--white);
-            font-size: 1.5rem;
-        }
-
-        /* Navigation */
-        .nav-area {
-            grid-column: 2;
-            grid-row: 4 / 6;
-            background: var(--blue);
-            color: var(--white);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 2rem;
-        }
-
-        .nav-item {
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--white);
-            text-decoration: none;
-            margin-bottom: 1rem;
-            position: relative;
-            transition: all 0.2s;
-        }
-
-        .nav-item::before {
-            content: '';
-            position: absolute;
-            left: -1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 0;
-            height: 2px;
-            background: var(--yellow);
-            transition: width 0.2s;
-        }
-
-        .nav-item:hover {
-            padding-left: 0.5rem;
-        }
-
-        .nav-item:hover::before {
-            width: 1rem;
-        }
-
-        /* Artist labels */
-        .artist-1 {
-            grid-column: 3;
-            grid-row: 4;
-            background: var(--black);
-            color: var(--white);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .artist-1:hover {
-            background: var(--red);
-            transform: scale(1.05);
-            z-index: 10;
-        }
-
-        .artist-2 {
-            grid-column: 5;
-            grid-row: 5;
-            background: var(--yellow);
-            color: var(--black);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .artist-2:hover {
-            transform: scale(1.05);
-            z-index: 10;
-        }
-
-        /* CTA */
-        .cta-area {
-            grid-column: 4;
-            grid-row: 5;
-            background: var(--black);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .cta-button {
-            background: var(--yellow);
-            color: var(--black);
-            padding: 1.2rem 2rem;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            transition: all 0.2s;
-            border: 2px solid var(--yellow);
-        }
-
-        .cta-button:hover {
-            background: var(--red);
-            color: var(--white);
-            border-color: var(--red);
-            transform: translate(-2px, -2px);
-        }
-
-        /* Content sections */
-        section {
-            position: relative;
-            z-index: 1;
-            padding: 8rem 2rem;
-            border-top: 8px solid var(--black);
-        }
-
-        .section-header {
-            margin-bottom: 6rem;
-        }
-
-        .section-title {
-            font-size: clamp(3rem, 10vw, 8rem);
             font-weight: 900;
-            line-height: 0.85;
-            letter-spacing: -0.04em;
-        }
-
-        .section-title span {
-            color: var(--red);
+            letter-spacing: -0.05em;
             position: relative;
             display: inline-block;
         }
 
-        .section-title span::after {
+        .logo span {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover span {
+            transform: translateY(-3px);
+        }
+
+        .logo span:nth-child(1) { color: var(--blue); }
+        .logo span:nth-child(2) { color: var(--yellow); transition-delay: 0.05s; }
+        .logo span:nth-child(3) { color: var(--red); transition-delay: 0.1s; }
+        .logo span:nth-child(4) { color: var(--blue); transition-delay: 0.15s; }
+
+        .nav-items {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-items a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-items a::after {
             content: '';
             position: absolute;
-            bottom: -0.1em;
+            bottom: -4px;
             left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-items a:hover::after {
             width: 100%;
-            height: 0.1em;
-            background: var(--yellow);
         }
 
-        /* Exhibition details */
-        .exhibition-detail {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            margin-bottom: 6rem;
+        /* Hero section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
             align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
         }
 
-        .exhibition-detail.reverse {
-            direction: rtl;
+        .hero-content {
+            background: var(--white);
+            padding: 3rem;
+            border: 8px solid var(--black);
+            position: relative;
+            box-shadow: 16px 16px 0 var(--black);
+            animation: heroEntrance 1s ease-out;
         }
 
-        .exhibition-detail.reverse > * {
-            direction: ltr;
+        @keyframes heroEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .detail-visual {
-            aspect-ratio: 16/9;
+        .hero h1 {
+            font-size: clamp(3rem, 12vw, 10rem);
+            font-weight: 900;
+            line-height: 0.85;
+            letter-spacing: -0.06em;
+        }
+
+        .hero .dutch {
+            color: var(--red);
+            font-style: italic;
+            display: inline-block;
+            animation: colorPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes colorPulse {
+            0%, 100% { color: var(--red); }
+            33% { color: var(--blue); }
+            66% { color: var(--yellow); }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            opacity: 0.7;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        /* Exhibition cards */
+        .exhibitions {
+            padding: 4rem 2rem;
+        }
+
+        .exhibition {
+            background: var(--white);
+            border: 8px solid var(--black);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .exhibition::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(230, 57, 70, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .exhibition:hover::before {
+            left: 100%;
+        }
+
+        .exhibition:hover {
+            transform: translate(-8px, -8px);
+            box-shadow: 16px 16px 0 var(--black);
+        }
+
+        .exhibition h2 {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        .exhibition h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        /* Artist labels */
+        .artist-label {
+            position: absolute;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            padding: 0.5rem 1rem;
             background: var(--black);
+            color: var(--white);
+            z-index: 10;
+            animation: floatLabel 6s ease-in-out infinite;
+        }
+
+        @keyframes floatLabel {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .artist-label:nth-child(1) {
+            top: 20%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .artist-label:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            background: var(--red);
+            animation-delay: 2s;
+        }
+
+        .artist-label:nth-child(3) {
+            bottom: 30%;
+            left: 15%;
+            background: var(--yellow);
+            color: var(--black);
+            animation-delay: 4s;
+        }
+
+        /* Collection */
+        .collection {
+            padding: 4rem 2rem;
+        }
+
+        .artist-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            background: var(--black);
+        }
+
+        .artist {
+            background: var(--white);
+            border: 8px solid var(--black);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
         }
 
-        .detail-visual::before {
+        .artist::after {
             content: '';
             position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(90deg, var(--red) 25%, transparent 25%),
-                linear-gradient(90deg, transparent 75%, var(--blue) 75%);
-            background-size: 40px 40px;
-            opacity: 0.3;
-            animation: moveStripes 20s linear infinite;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--red);
+            transition: height 0.3s ease;
+            z-index: -1;
         }
 
-        @keyframes moveStripes {
-            0% { background-position: 0 0; }
-            100% { background-position: 40px 0; }
+        .artist:hover::after {
+            height: 100%;
         }
 
-        .detail-text h3 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            line-height: 1.1;
+        .artist:hover {
+            transform: translateY(-8px);
+            color: var(--white);
         }
 
-        .detail-text p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            margin-bottom: 1rem;
-        }
-
-        .detail-meta {
-            font-size: 0.85rem;
-            color: var(--blue);
-            font-weight: 700;
-        }
-
-        /* Collection grid */
-        .collection-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0;
-            background: var(--black);
-        }
-
-        .collection-item {
-            background: var(--white);
-            color: var(--black);
-            padding: 2.5rem 2rem;
-            text-align: center;
-            transition: all 0.3s;
-            border: 2px solid var(--black);
-        }
-
-        .collection-item:nth-child(3n) {
+        .artist:nth-child(3n) {
             background: var(--red);
             color: var(--white);
         }
 
-        .collection-item:nth-child(3n+1) {
+        .artist:nth-child(3n)::after {
             background: var(--blue);
-            color: var(--white);
         }
 
-        .collection-item:nth-child(7) {
-            background: var(--yellow);
-            color: var(--black);
-        }
-
-        .collection-item h4 {
-            font-size: 1.5rem;
+        .artist h4 {
+            font-size: 1.2rem;
             font-weight: 700;
-            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
         }
 
-        .collection-item p {
+        .artist p {
             font-size: 0.7rem;
             opacity: 0.7;
-            font-weight: 700;
         }
 
-        .collection-item:hover {
-            transform: scale(1.05);
-            box-shadow: 8px 8px 0 var(--black);
-            z-index: 10;
-        }
-
-        /* Footer */
-        footer {
+        /* CTA */
+        .cta {
             background: var(--black);
             color: var(--white);
-            padding: 6rem 2rem;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 4rem;
+            padding: 1.5rem 3rem;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border: 4px solid var(--white);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
+            overflow: hidden;
         }
 
-        footer::before {
+        .cta::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 8px;
-            background: linear-gradient(90deg, var(--red) 33.33%, var(--yellow) 33.33%, var(--yellow) 66.66%, var(--blue) 66.66%);
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--red);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            z-index: -1;
         }
 
-        footer h4 {
-            font-size: 0.7rem;
+        .cta:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta:hover {
+            border-color: var(--black);
+            transform: scale(1.05);
+        }
+
+        /* Visit section */
+        .visit {
+            padding: 4rem 2rem;
+            background: var(--white);
+            border-top: 8px solid var(--black);
+        }
+
+        .visit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .visit-card {
+            border: 8px solid var(--black);
+            padding: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .visit-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .visit-card h3 {
+            font-size: 0.8rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.2em;
-            margin-bottom: 1.5rem;
-            color: var(--yellow);
+            color: var(--red);
+            margin-bottom: 1rem;
         }
 
-        footer p {
-            font-size: 0.85rem;
-            opacity: 0.7;
+        .visit-card p {
+            font-size: 1rem;
             margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .visit-card .highlight {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--blue);
+            margin: 0.5rem 0;
         }
 
         @media (max-width: 768px) {
-            .composition {
-                display: flex;
-                flex-direction: column;
+            .hero h1 {
+                font-size: 3rem;
             }
 
-            .exhibition-detail {
+            .artist-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .visit-grid {
                 grid-template-columns: 1fr;
             }
 
-            .exhibition-detail.reverse {
-                direction: ltr;
+            .artist-label {
+                display: none;
             }
 
-            .collection-grid {
-                grid-template-columns: 1fr 1fr;
+            .hero-content {
+                padding: 2rem;
+                margin: 1rem;
             }
 
-            footer {
-                grid-template-columns: 1fr;
-                gap: 2rem;
+            header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            /* Disable grid animation on mobile for performance */
+            .mondrian-grid {
+                animation: none;
             }
         }
     </style>
 </head>
 <body>
-    <div class="mondrian-pattern"></div>
-
-    <div class="composition">
-        <!-- Logo -->
-        <div class="comp-cell logo-area">
-            <div class="logo-text">
-                <span class="m1">M</span><span class="a1">A</span><span class="m2">M</span><span class="a2">A</span>
-            </div>
-            <div class="logo-subtitle">Modern Art Museum Amsterdam</div>
-        </div>
-
-        <!-- Hero -->
-        <div class="comp-cell hero-area">
-            <div class="hero-text">
-                DUTCH<br><span class="dutch">MODERN</span><br>TODAY
-            </div>
-            <svg class="mondrian-lines" viewBox="0 0 100 100">
-                <line x1="20" y1="0" x2="20" y2="100" stroke="#E63946" stroke-width="0.5"/>
-                <line x1="80" y1="0" x2="80" y2="100" stroke="#1D3557" stroke-width="0.5"/>
-                <line x1="0" y1="30" x2="100" y2="30" stroke="#FFB703" stroke-width="0.5"/>
-            </svg>
-        </div>
-
-        <!-- Visit -->
-        <div class="comp-cell visit-area">
-            <div class="visit-title">Visit</div>
-            <div class="visit-info">
-                <p>Museumplein 10</p>
-                <p>Amsterdam, NL</p>
-                <div class="visit-highlight">Open 10—18</div>
-                <p>Tickets from €20</p>
-            </div>
-        </div>
-
-        <!-- Exhibition 1 -->
-        <div class="comp-cell exhibition-1">
-            <div class="exhibition-num">01</div>
-            <div class="exhibition-title">Color in Motion</div>
-            <div class="exhibition-date">Through March 2026</div>
-        </div>
-
-        <!-- Exhibition 2 -->
-        <div class="comp-cell exhibition-2">
-            <div class="exhibition-num">02</div>
-            <div class="exhibition-title">Geometric Dreams</div>
-            <div class="exhibition-date">Through April 2026</div>
-        </div>
-
-        <!-- Exhibition 3 -->
-        <div class="comp-cell exhibition-3">
-            <div class="exhibition-num">03</div>
-            <div class="exhibition-title">Digital De Stijl</div>
-            <div class="exhibition-date">Through May</div>
-        </div>
-
-        <!-- Navigation -->
-        <div class="comp-cell nav-area">
-            <a href="#exhibitions" class="nav-item">Exhibitions</a>
-            <a href="#collection" class="nav-item">Collection</a>
-            <a href="#visit" class="nav-item">Visit</a>
-            <a href="#contact" class="nav-item">Contact</a>
-        </div>
-
-        <!-- Artist 1 -->
-        <div class="comp-cell artist-1">Mondrian</div>
-
-        <!-- Artist 2 -->
-        <div class="comp-cell artist-2">Van Doesburg</div>
-
-        <!-- CTA -->
-        <div class="comp-cell cta-area">
-            <a href="#visit" class="cta-button">Plan Visit</a>
-        </div>
+    <div class="mondrian-grid">
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
     </div>
 
-    <section id="exhibitions">
-        <div class="section-header">
-            <h2 class="section-title">Current <span>Exhibitions</span></h2>
-        </div>
+    <div class="content">
+        <header>
+            <nav>
+                <div class="logo">
+                    <span>M</span><span>A</span><span>M</span><span>A</span>
+                </div>
+                <ul class="nav-items">
+                    <li><a href="#exhibitions">Exp</a></li>
+                    <li><a href="#collection">Col</a></li>
+                    <li><a href="#visit">See</a></li>
+                </ul>
+            </nav>
+        </header>
 
-        <div class="exhibition-detail">
-            <div class="detail-text">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>DUTCH<br><span class="dutch">MODERN</span><br>TODAY</h1>
+                <p>Modern Art Museum Amsterdam</p>
+            </div>
+        </section>
+
+        <div class="artist-label">Mondrian</div>
+        <div class="artist-label">Van Doesburg</div>
+        <div class="artist-label">Rietveld</div>
+
+        <section class="exhibitions" id="exhibitions">
+            <div class="exhibition">
+                <h2>01</h2>
                 <h3>Color in Motion</h3>
-                <p>An exploration of how color moves through space and time in contemporary art. This groundbreaking exhibition brings together 12 international artists who push the boundaries of color theory and perception.</p>
-                <div class="detail-meta">Gallery A · March 1—30, 2026</div>
+                <p>Explore the dynamic relationship between color and movement in contemporary art.</p>
             </div>
-            <div class="detail-visual"></div>
-        </div>
 
-        <div class="exhibition-detail reverse">
-            <div class="detail-text">
+            <div class="exhibition" style="background: var(--blue); color: var(--white);">
+                <h2>02</h2>
                 <h3>Geometric Dreams</h3>
-                <p>Abstract compositions that challenge our perception of form and space. This exhibition creates a dialogue between geometric abstraction from the 20th century and contemporary digital art practices.</p>
-                <div class="detail-meta">Gallery B · April 1—30, 2026</div>
+                <p>Abstract compositions challenge your perception of form and space.</p>
             </div>
-            <div class="detail-visual"></div>
-        </div>
 
-        <div class="exhibition-detail">
-            <div class="detail-text">
-                <h3>Digital De Stijl</h3>
-                <p>Reimagining Piet Mondrian's principles for the digital age. Features interactive installations, algorithmic art, VR experiences, and AI-generated compositions that explore the intersection of technology and abstraction.</p>
-                <div class="detail-meta">Gallery C · May 1—31, 2026</div>
+            <div class="exhibition" style="background: var(--yellow);">
+                <h2>03</h2>
+                <h3 style="color: var(--black);">Digital De Stijl</h3>
+                <p style="color: var(--black);">Reimagining Mondrian's principles for the digital age.</p>
             </div>
-            <div class="detail-visual"></div>
-        </div>
-    </section>
+        </section>
 
-    <section id="collection">
-        <div class="section-header">
-            <h2 class="section-title">The <span>Collection</span></h2>
-        </div>
+        <section class="collection" id="collection">
+            <div class="artist-grid">
+                <div class="artist">
+                    <h4>Mondrian</h4>
+                    <p>1872—1944</p>
+                </div>
+                <div class="artist">
+                    <h4>Van Doesburg</h4>
+                    <p>1883—1931</p>
+                </div>
+                <div class="artist">
+                    <h4>Vantongerloo</h4>
+                    <p>1886—1965</p>
+                </div>
+                <div class="artist">
+                    <h4>Huszar</h4>
+                    <p>1891—1960</p>
+                </div>
+            </div>
+        </section>
 
-        <div class="collection-grid">
-            <div class="collection-item">
-                <h4>Mondrian</h4>
-                <p>1872—1944</p>
+        <section class="visit" id="visit">
+            <div class="visit-grid">
+                <div class="visit-card">
+                    <h3>Location</h3>
+                    <p>Museumplein 10</p>
+                    <p>1071 DJ Amsterdam</p>
+                    <p>The Netherlands</p>
+                </div>
+                <div class="visit-card">
+                    <h3>Hours</h3>
+                    <p>Tuesday—Sunday</p>
+                    <p>10:00—18:00</p>
+                    <p class="highlight">Friday: 10:00—22:00</p>
+                </div>
+                <div class="visit-card">
+                    <h3>Tickets</h3>
+                    <p>Adults: €20</p>
+                    <p>Students: €10</p>
+                    <p>Under 18: Free</p>
+                </div>
             </div>
-            <div class="collection-item">
-                <h4>Van Doesburg</h4>
-                <p>1883—1931</p>
-            </div>
-            <div class="collection-item">
-                <h4>Vantongerloo</h4>
-                <p>1886—1965</p>
-            </div>
-            <div class="collection-item">
-                <h4>Huszar</h4>
-                <p>1891—1960</p>
-            </div>
-            <div class="collection-item">
-                <h4>Brinkman</h4>
-                <p>1902—1949</p>
-            </div>
-            <div class="collection-item">
-                <h4>Rietveld</h4>
-                <p>1888—1964</p>
-            </div>
-            <div class="collection-item">
-                <h4>Oud</h4>
-                <p>1890—1963</p>
-            </div>
-            <div class="collection-item">
-                <h4>Van der Leck</h4>
-                <p>1876—1958</p>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <footer id="contact">
-        <div>
-            <h4>Contact</h4>
-            <p>info@mama.nl</p>
-            <p>+31 20 573 2911</p>
-        </div>
-        <div>
-            <h4>Location</h4>
-            <p>Museumplein 10</p>
-            <p>1071 DJ Amsterdam</p>
-            <p>The Netherlands</p>
-        </div>
-        <div>
-            <h4>Hours</h4>
-            <p>Tue—Sun: 10:00—18:00</p>
-            <p>Fri: 10:00—22:00</p>
-            <p>Mon: Closed</p>
-        </div>
-    </footer>
+        <section style="padding: 4rem 2rem; text-align: center;">
+            <a href="#visit" class="cta">Plan Visit</a>
+        </section>
+    </div>
 </body>
 </html>

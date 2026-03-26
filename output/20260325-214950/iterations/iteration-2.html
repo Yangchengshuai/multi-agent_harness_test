@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MAMA | Modern Art Museum Amsterdam</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,10 +12,18 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --red: #E63946;
+            --blue: #1D3557;
+            --yellow: #FFB703;
+            --black: #0A0A0A;
+            --white: #FAFAFA;
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            background: #ffffff;
-            color: #1a1a1a;
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--white);
+            color: var(--black);
             line-height: 1.6;
         }
 
@@ -27,9 +35,12 @@
 
         /* Header */
         header {
-            background: #1a1a1a;
-            color: white;
+            background: var(--blue);
+            color: var(--white);
             padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         nav {
@@ -39,14 +50,13 @@
         }
 
         .logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
         }
 
         .logo span {
-            color: #E63946;
+            color: var(--yellow);
         }
 
         .nav-links {
@@ -56,233 +66,253 @@
         }
 
         .nav-links a {
-            color: white;
             text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
             transition: color 0.3s;
         }
 
         .nav-links a:hover {
-            color: #E63946;
+            color: var(--yellow);
         }
 
-        /* Hero */
+        /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, #E63946 0%, #1D3557 100%);
-            color: white;
-            text-align: center;
+            background: var(--red);
+            color: var(--white);
             padding: 6rem 0;
+            text-align: center;
         }
 
         .hero h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 700;
-            line-height: 1.1;
+            font-size: 4rem;
+            font-weight: 900;
             margin-bottom: 1rem;
+            letter-spacing: -0.04em;
+            line-height: 1;
+        }
+
+        .hero .dutch {
+            font-style: italic;
+            color: var(--yellow);
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             margin-bottom: 2rem;
-            opacity: 0.95;
+            opacity: 0.9;
         }
 
         .cta-button {
             display: inline-block;
-            background: #FFB703;
-            color: #1a1a1a;
+            background: var(--yellow);
+            color: var(--black);
             padding: 1rem 2.5rem;
-            border-radius: 50px;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
             transition: all 0.3s;
         }
 
         .cta-button:hover {
+            background: var(--white);
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
         }
 
-        /* Sections */
-        section {
+        /* Exhibitions Section */
+        .exhibitions {
             padding: 5rem 0;
+            background: var(--white);
         }
 
         .section-title {
             text-align: center;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
+            font-size: 3rem;
+            font-weight: 900;
             margin-bottom: 3rem;
-            color: #E63946;
-            font-weight: 600;
+            letter-spacing: -0.03em;
         }
 
-        /* Exhibition cards - improved */
-        .exhibitions-grid {
+        .section-title span {
+            color: var(--red);
+        }
+
+        .exhibition-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
         }
 
         .card {
-            background: white;
-            border: 1px solid #e5e5e5;
-            border-radius: 4px;
-            overflow: hidden;
+            background: var(--white);
+            border: 3px solid var(--black);
+            padding: 2rem;
             transition: all 0.3s;
         }
 
         .card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-            border-color: #E63946;
-        }
-
-        .card-image {
-            height: 220px;
-            background: linear-gradient(135deg, #E63946 0%, #1D3557 100%);
-            position: relative;
-        }
-
-        .card:nth-child(2) .card-image {
-            background: linear-gradient(135deg, #FFB703 0%, #E63946 100%);
-        }
-
-        .card:nth-child(3) .card-image {
-            background: linear-gradient(90deg, #1D3557 0%, #FFB703 100%);
+            box-shadow: 8px 8px 0 var(--black);
         }
 
         .card-number {
-            position: absolute;
-            top: 1rem;
-            left: 1rem;
-            background: rgba(0,0,0,0.6);
-            color: white;
-            padding: 0.25rem 0.75rem;
-            font-size: 0.7rem;
+            font-size: 0.8rem;
             font-weight: 700;
+            color: var(--red);
             text-transform: uppercase;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
         }
 
-        .card-content {
-            padding: 1.5rem;
+        .card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--black);
         }
 
-        .card-content h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.4rem;
-            margin-bottom: 0.5rem;
-            color: #1a1a1a;
-        }
-
-        .card-content p {
+        .card p {
             color: #666;
-            font-size: 0.9rem;
             line-height: 1.6;
         }
 
-        /* Collection - asymmetric */
-        .collection-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
+        .card:nth-child(2) {
+            background: var(--blue);
+            color: var(--white);
         }
 
-        .collection-item {
-            background: #1a1a1a;
-            color: white;
-            padding: 2rem 1.5rem;
+        .card:nth-child(2) h3 {
+            color: var(--white);
+        }
+
+        .card:nth-child(2) p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .card:nth-child(3) {
+            background: var(--yellow);
+        }
+
+        /* Collection Section */
+        .collection {
+            padding: 5rem 0;
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .collection .section-title {
+            color: var(--white);
+        }
+
+        .collection .section-title span {
+            color: var(--yellow);
+        }
+
+        .artist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .artist-card {
+            background: var(--white);
+            color: var(--black);
+            border: 3px solid var(--black);
+            padding: 2rem;
             text-align: center;
             transition: all 0.3s;
         }
 
-        .collection-item:nth-child(3n) {
-            background: #E63946;
+        .artist-card:hover {
+            background: var(--red);
+            color: var(--white);
         }
 
-        .collection-item:nth-child(4) {
-            grid-column: span 2;
-            background: #1D3557;
-        }
-
-        .collection-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-        }
-
-        .collection-item h4 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.1rem;
+        .artist-card h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
             margin-bottom: 0.5rem;
         }
 
-        .collection-item p {
-            font-size: 0.75rem;
-            opacity: 0.7;
+        .artist-card p {
+            font-size: 0.9rem;
+            color: #666;
         }
 
-        /* Visit section */
-        .visit-section {
-            background: #f8f8f8;
-            padding: 3rem;
-            border-radius: 8px;
+        .artist-card:nth-child(3n) {
+            background: var(--yellow);
+        }
+
+        /* Visit Section */
+        .visit {
+            padding: 5rem 0;
+            background: var(--white);
         }
 
         .visit-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
         }
 
-        .visit-info h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 1rem;
-            color: #E63946;
+        .visit-card {
+            border: 3px solid var(--black);
+            padding: 2.5rem;
         }
 
-        .visit-info p {
-            margin-bottom: 0.5rem;
-        }
-
-        .visit-info .highlight {
-            font-size: 1.5rem;
+        .visit-card h3 {
+            font-size: 1.2rem;
             font-weight: 700;
-            color: #1a1a1a;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1.5rem;
+            color: var(--red);
+        }
+
+        .visit-card p {
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .visit-card .highlight {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--blue);
+            margin: 1rem 0;
         }
 
         /* Footer */
         footer {
-            background: #1a1a1a;
-            color: white;
+            background: var(--black);
+            color: var(--white);
             padding: 4rem 0;
-            margin-top: 4rem;
+            text-align: center;
         }
 
         .footer-content {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 3rem;
+            text-align: left;
         }
 
-        .footer-content h4 {
-            font-size: 0.75rem;
+        .footer-section h4 {
+            color: var(--yellow);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
             text-transform: uppercase;
             letter-spacing: 0.15em;
-            margin-bottom: 1.5rem;
-            color: #FFB703;
         }
 
-        .footer-content p {
-            color: #999;
-            font-size: 0.85rem;
+        .footer-section p {
             margin-bottom: 0.5rem;
+            opacity: 0.8;
         }
 
         @media (max-width: 768px) {
@@ -290,12 +320,13 @@
                 font-size: 2.5rem;
             }
 
-            .collection-grid {
-                grid-template-columns: 1fr 1fr;
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.75rem;
             }
 
-            .collection-item:nth-child(4) {
-                grid-column: span 1;
+            .section-title {
+                font-size: 2rem;
             }
         }
     </style>
@@ -309,6 +340,7 @@
                     <li><a href="#exhibitions">Exhibitions</a></li>
                     <li><a href="#collection">Collection</a></li>
                     <li><a href="#visit">Visit</a></li>
+                    <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
         </div>
@@ -316,120 +348,105 @@
 
     <section class="hero">
         <div class="container">
-            <h1>Dutch Modern Art</h1>
-            <p>Where tradition meets innovation</p>
+            <h1>DUTCH<br><span class="dutch">MODERN</span><br>TODAY</h1>
+            <p>Modern Art Museum Amsterdam</p>
             <a href="#visit" class="cta-button">Plan Your Visit</a>
         </div>
     </section>
 
-    <section id="exhibitions">
+    <section class="exhibitions" id="exhibitions">
         <div class="container">
-            <h2 class="section-title">Current Exhibitions</h2>
-            <div class="exhibitions-grid">
+            <h2 class="section-title">Current <span>Exhibitions</span></h2>
+            <div class="exhibition-grid">
                 <div class="card">
-                    <div class="card-image">
-                        <div class="card-number">01</div>
-                    </div>
-                    <div class="card-content">
-                        <h3>Color in Motion</h3>
-                        <p>Explore the dynamic relationship between color and movement in contemporary art.</p>
-                    </div>
+                    <div class="card-number">01</div>
+                    <h3>Color in Motion</h3>
+                    <p>Explore the dynamic relationship between color and movement in contemporary art.</p>
                 </div>
+
                 <div class="card">
-                    <div class="card-image">
-                        <div class="card-number">02</div>
-                    </div>
-                    <div class="card-content">
-                        <h3>Geometric Dreams</h3>
-                        <p>Abstract compositions that challenge our perception of form and space.</p>
-                    </div>
+                    <div class="card-number">02</div>
+                    <h3>Geometric Dreams</h3>
+                    <p>Abstract compositions challenge your perception of form and space.</p>
                 </div>
+
                 <div class="card">
-                    <div class="card-image">
-                        <div class="card-number">03</div>
-                    </div>
-                    <div class="card-content">
-                        <h3>Digital De Stijl</h3>
-                        <p>Reimagining Mondrian's principles for the digital age.</p>
-                    </div>
+                    <div class="card-number">03</div>
+                    <h3>Digital De Stijl</h3>
+                    <p>Reimagining Mondrian's principles for the digital age.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="collection">
+    <section class="collection" id="collection">
         <div class="container">
-            <h2 class="section-title">Collection Highlights</h2>
-            <div class="collection-grid">
-                <div class="collection-item">
+            <h2 class="section-title">The <span>Collection</span></h2>
+            <div class="artist-grid">
+                <div class="artist-card">
                     <h4>Mondrian</h4>
                     <p>1872—1944</p>
                 </div>
-                <div class="collection-item">
+                <div class="artist-card">
                     <h4>Van Doesburg</h4>
                     <p>1883—1931</p>
                 </div>
-                <div class="collection-item">
+                <div class="artist-card">
                     <h4>Vantongerloo</h4>
                     <p>1886—1965</p>
                 </div>
-                <div class="collection-item">
+                <div class="artist-card">
                     <h4>Huszar</h4>
                     <p>1891—1960</p>
                 </div>
-                <div class="collection-item">
-                    <h4>Brinkman</h4>
-                    <p>1902—1949</p>
-                </div>
-                <div class="collection-item">
-                    <h4>Rietveld</h4>
-                    <p>1888—1964</p>
-                </div>
             </div>
         </div>
     </section>
 
-    <section id="visit">
+    <section class="visit" id="visit">
         <div class="container">
-            <h2 class="section-title">Plan Your Visit</h2>
-            <div class="visit-section">
-                <div class="visit-grid">
-                    <div class="visit-info">
-                        <h3>Location</h3>
-                        <p>Museumplein 10</p>
-                        <p>1071 DJ Amsterdam</p>
-                        <p>The Netherlands</p>
-                    </div>
-                    <div class="visit-info">
-                        <h3>Hours</h3>
-                        <p>Tuesday – Sunday</p>
-                        <p class="highlight">10:00 — 18:00</p>
-                        <p>Friday: 10:00 — 22:00</p>
-                    </div>
-                    <div class="visit-info">
-                        <h3>Admission</h3>
-                        <p>Adults: €20</p>
-                        <p>Students: €10</p>
-                        <p>Under 18: Free</p>
-                    </div>
+            <h2 class="section-title">Visit <span>Us</span></h2>
+            <div class="visit-grid">
+                <div class="visit-card">
+                    <h3>Location</h3>
+                    <p>Museumplein 10</p>
+                    <p>1071 DJ Amsterdam</p>
+                    <p>The Netherlands</p>
+                </div>
+
+                <div class="visit-card">
+                    <h3>Hours</h3>
+                    <p>Tuesday—Sunday</p>
+                    <p>10:00—18:00</p>
+                    <p class="highlight">Friday: 10:00—22:00</p>
+                </div>
+
+                <div class="visit-card">
+                    <h3>Tickets</h3>
+                    <p>Adults: €20</p>
+                    <p>Students: €10</p>
+                    <p>Under 18: Free</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer>
+    <footer id="contact">
         <div class="container">
             <div class="footer-content">
-                <div>
+                <div class="footer-section">
                     <h4>Contact</h4>
                     <p>info@mama.nl</p>
                     <p>+31 20 573 2911</p>
                 </div>
-                <div>
-                    <h4>Follow</h4>
-                    <p>Instagram</p>
-                    <p>Twitter</p>
-                    <p>Facebook</p>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <p>@mama.amsterdam</p>
+                    <p>@MAMA_Amsterdam</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates</p>
                 </div>
             </div>
         </div>

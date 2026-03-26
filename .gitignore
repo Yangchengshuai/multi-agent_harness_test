@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Test outputs
+screenshots/
+snapshots/
+logs/
+*.log
+
+# Firecrawl cache
+.firecrawl/
+
+# Claude Code memory
+.claude/projects/
+.claude/memory/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Output directories (keep structure, exclude large binaries)
+output/*/screenshots/
+output/*/snapshots/
+output/*/logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+env/
+
+# Node
+dist/
+build/
